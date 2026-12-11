@@ -2,6 +2,7 @@ let tareas = [];
 
 const formTarea = document.getElementById("form-tarea");
 const inputTarea = document.getElementById("input-tarea");
+const listaTareas = document.getElementById("lista-tareas");
 
 function crearTarea(texto) {
   const nuevaTarea = {
@@ -10,19 +11,20 @@ function crearTarea(texto) {
     completada: false
   };
   tareas.push(nuevaTarea);
-  if (typeof renderizarTareas === "function") {
-    renderizarTareas();
-  }
+  renderizarTareas();
 }
 
-formTarea.addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (inputTarea.value.trim() !== "") {
-    crearTarea(inputTarea.value);
-    inputTarea.value = "";
-  }
-});
-const listaTareas = document.getElementById("lista-tareas");
+function alternarTarea(id) {
+  tareas = tareas.map((t) =>
+    t.id === id ? { ...t, completada: !t.completada } : t
+  );
+  renderizarTareas();
+}
+
+function eliminarTarea(id) {
+  tareas = tareas.filter((t) => t.id !== id);
+  renderizarTareas();
+}
 
 function renderizarTareas() {
   listaTareas.innerHTML = "";
@@ -35,9 +37,25 @@ function renderizarTareas() {
   tareas.forEach((tarea) => {
     const li = document.createElement("li");
     li.className = "tarea-item";
-    li.innerHTML = `<span>${tarea.texto}</span>`;
+    li.innerHTML = `
+      <span class="${tarea.completada ? "tarea-completada" : ""}">${tarea.texto}</span>
+      <div class="acciones-tarea">
+        <button class="btn-completar" onclick="alternarTarea(${tarea.id})">
+          ${tarea.completada ? "Desmarcar" : "Completar"}
+        </button>
+        <button class="btn-eliminar" onclick="eliminarTarea(${tarea.id})">Eliminar</button>
+      </div>
+    `;
     listaTareas.appendChild(li);
   });
 }
+
+formTarea.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (inputTarea.value.trim() !== "") {
+    crearTarea(inputTarea.value);
+    inputTarea.value = "";
+  }
+});
 
 renderizarTareas();
