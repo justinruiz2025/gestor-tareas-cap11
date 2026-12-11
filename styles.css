@@ -38,3 +38,23 @@ body {
   border-radius: 4px;
   cursor: pointer;
 }
+
+#lista-tareas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tarea-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tarea-vacia {
+  text-align: center;
+  color: #6b7280;
+  padding: 1rem;
+}
