@@ -1,3 +1,24 @@
 let tareas = [];
 
-// Aquí se integrarán las funciones de crear, listar y completar tareas
+const formTarea = document.getElementById("form-tarea");
+const inputTarea = document.getElementById("input-tarea");
+
+function crearTarea(texto) {
+  const nuevaTarea = {
+    id: Date.now(),
+    texto: texto.trim(),
+    completada: false
+  };
+  tareas.push(nuevaTarea);
+  if (typeof renderizarTareas === "function") {
+    renderizarTareas();
+  }
+}
+
+formTarea.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (inputTarea.value.trim() !== "") {
+    crearTarea(inputTarea.value);
+    inputTarea.value = "";
+  }
+});
