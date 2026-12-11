@@ -58,3 +58,30 @@ body {
   color: #6b7280;
   padding: 1rem;
 }
+.tarea-completada {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.acciones-tarea {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.btn-completar {
+  background-color: #16a34a;
+  color: white;
+  border: none;
+  padding: 0.35rem 0.7rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-eliminar {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 0.35rem 0.7rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
