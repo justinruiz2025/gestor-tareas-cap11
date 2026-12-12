@@ -1,4 +1,4 @@
-# Gestor de Tareas (Capítulo 11)
+# Gestor de Tareas Colaborativo - Ingeniería de Software
 
 Aplicación web colaborativa desarrollada con flujo de trabajo Git (ramas feature y Pull Requests).
 
