@@ -1,5 +1,4 @@
-# Gestor de Tareas (Capítulo 11)
-
+# Gestor de Tareas Web - Versión Grupo UTN
 Aplicación web colaborativa desarrollada con flujo de trabajo Git (ramas feature y Pull Requests).
 
 ## Funcionalidades
